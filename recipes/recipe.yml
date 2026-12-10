@@ -3,7 +3,7 @@
 # image will be published to ghcr.io/<user>/<name>
 name: sb-niri
 # description will be included in the image's metadata
-description: Secureblue with niri and noctalia shell 
+description: Secureblue with niri and noctalia shell
 
 # the base image to build on top of (FROM) and the version tag to use
 base-image: ghcr.io/secureblue/sericea-main-hardened
@@ -18,9 +18,9 @@ modules:
         destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
 
   - type: dnf
-    repos:
-      copr:
-      install:
+    #    repos:
+    #      copr:
+    install:
       packages:
         - niri
         - noctalia
@@ -44,6 +44,5 @@ modules:
         install: # flatpaks i want
           - com.github.tchx84.Flatseal
           - io.github.kolunmi.Bazaar
- 
 
   - type: signing # this sets up the proper policy & signing files for signed images to work fully
