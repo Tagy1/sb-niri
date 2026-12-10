@@ -1,6 +1,7 @@
 # sb-niri &nbsp; [![bluebuild build badge](https://github.com/tagy1/sb-niri/actions/workflows/build.yml/badge.svg)](https://github.com/tagy1/sb-niri/actions/workflows/build.yml)
 
-# My personal blue build of Secureblue with niri and noctalia.
+# My personal secureblue image with Noctalia shell and niri
+
 
 
 
