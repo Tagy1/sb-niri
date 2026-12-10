@@ -14,6 +14,16 @@
 > [This is an experimental feature](https://www.fedoraproject.org/wiki/Changes/OstreeNativeContainerStable), try at your own discretion.
 
 To rebase an existing atomic Fedora installation to the latest build:
+> If you are already running secureblue [trust the image first](https://secureblue.dev/faq#container-policy)
+```
+# Allow editing container policy
+run0 -i cp /usr/share/containers/policy.json /etc/containers/policy.json
+```
+```
+# Trust the image
+run0 -i podman image trust set --signature-policy /etc/containers/policy.json \
+    -t accept ghcr.io/tagy1/sb-niri
+```
 
 - First rebase to the unsigned image, to get the proper signing keys and policies installed:
   ```
