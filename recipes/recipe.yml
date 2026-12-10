@@ -25,6 +25,7 @@ modules:
         - niri
         - noctalia
         - kitty
+        - gdm
     remove:
       packages:
         - sway
