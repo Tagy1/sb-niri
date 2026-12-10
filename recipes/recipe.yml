@@ -19,7 +19,8 @@ modules:
 
   - type: dnf
     repos:
-    install:
+      copr:
+      install:
       packages:
         - niri
         - noctalia
