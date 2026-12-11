@@ -27,7 +27,7 @@ modules:
         - kitty
         - gdm
         # - fish prefer installing this from brew
-     exclude:
+      exclude:
         - gnome
         - alacritty
     remove:
@@ -43,7 +43,6 @@ modules:
         # - gnome Accidentally added this with gdm but it's usefull for testing right now since for some reason niri wont start directly from tty or gdm but does start if i run it within gnome.
         - foot # I prefer kitty
         - Alacritty # I prefer kitty
-
 
   - type: default-flatpaks
     configurations:
