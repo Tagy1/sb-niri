@@ -45,12 +45,12 @@ jobs:
           registry_username="${registry_username%%/*}"
           echo "REGISTRY=${registry}" >>"${GITHUB_OUTPUT}"
           echo "REGISTRY_USERNAME=${registry_username}" >>"${GITHUB_OUTPUT}"
-
+      # Make the login easier to understand/maintain since we are only publishing to GHCR (ChatGPT)
       - name: Log in to registry
         uses: redhat-actions/podman-login@v2.0
         with:
-          registry: ${{ steps.registry-info.outputs.REGISTRY }}
-          username: ${{ steps.registry-info.outputs.REGISTRY_USERNAME }}
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Download SLSA attestation
