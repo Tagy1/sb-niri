@@ -22,6 +22,12 @@ jobs:
       contents: read
       packages: write
       id-token: write
+    # Copied this from ChatGPT for getting provenance to work. I am in over my head (YOLO)
+    outputs:
+      IMAGE_NAME: ${{ steps.image_data.outputs.IMAGE_NAME }}
+      FULL_IMAGE_REF: ${{ steps.image_data.outputs.FULL_IMAGE_REF }}
+      IMAGE_DIGEST: ${{ steps.digest.outputs.IMAGE_DIGEST }}
+
     strategy:
       fail-fast: false # stop GH from cancelling all matrix builds if one fails
       matrix:
@@ -40,3 +46,34 @@ jobs:
 
           # enabled by default, disable if your image is small and you want faster builds
           maximize_build_space: true
+
+  # More stuff copied from ChatGPT (I did try to understand what it said, I am not using any coding agents for this)
+
+  provenance:
+    needs: [bluebuild]
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+
+    uses: slsa-framework/actions/.github/workflows/attest_actions.yml@v0.2.2
+
+    with:
+      build-from-source: false
+      version: v0.1.2
+      watch-jobs: bluebuild
+      collect-artifacts: false
+      subjects: ${{ needs.bluebuild.outputs.IMAGE_DIGEST }}
+      artifact-name: slsa-provenance-sb-niri
+
+  push-attestation:
+    needs: [bluebuild, provenance]
+    permissions:
+      packages: write
+
+    uses: ./.github/workflows/push-provenance.yml
+
+    with:
+      artifact-name: slsa-provenance-sb-niri
+      image-ref: ${{ needs.bluebuild.outputs.FULL_IMAGE_REF }}
+      digest: ${{ needs.bluebuild.outputs.IMAGE_DIGEST }}
