@@ -58,17 +58,47 @@ jobs:
         with:
           name: ${{ inputs.artifact-name }}
 
+      #      - name: Push attestation
+      #        shell: bash
+      #        env:
+      #          FULL_IMAGE_REF: ${{ inputs.image-ref }}
+      #          IMAGE_DIGEST: ${{ inputs.digest }}
+      #        run: |
+      #          image_repo="${FULL_IMAGE_REF%:*}"
+      #          provenance_digest=$(
+      #            oras attach --artifact-type 'application/vnd.in-toto.provenance+dsse' \
+      #              --format go-template --template '{{.digest}}' \
+      #              "${image_repo}@${IMAGE_DIGEST}" \
+      #              'provenance.intoto.json:application/vnd.dsse.envelope.v1+json'
+      #          )
+      #          oras tag "${image_repo}@${provenance_digest}" "${IMAGE_DIGEST/:/-}-provenance"
+
+      # Same push attestation as before but with some debugging stuff (Made by ChatGPT)
+
       - name: Push attestation
         shell: bash
         env:
           FULL_IMAGE_REF: ${{ inputs.image-ref }}
           IMAGE_DIGEST: ${{ inputs.digest }}
         run: |
+          set -euo pipefail
+
+          if [[ -z "${FULL_IMAGE_REF}" || -z "${IMAGE_DIGEST}" ]]; then
+            echo "Missing image reference or digest!"
+            exit 1
+          fi
+
           image_repo="${FULL_IMAGE_REF%:*}"
+
           provenance_digest=$(
-            oras attach --artifact-type 'application/vnd.in-toto.provenance+dsse' \
-              --format go-template --template '{{.digest}}' \
+            oras attach \
+              --artifact-type 'application/vnd.in-toto.provenance+dsse' \
+              --format go-template \
+              --template '{{.digest}}' \
               "${image_repo}@${IMAGE_DIGEST}" \
               'provenance.intoto.json:application/vnd.dsse.envelope.v1+json'
           )
-          oras tag "${image_repo}@${provenance_digest}" "${IMAGE_DIGEST/:/-}-provenance"
+
+          oras tag \
+            "${image_repo}@${provenance_digest}" \
+            "${IMAGE_DIGEST/:/-}-provenance"
