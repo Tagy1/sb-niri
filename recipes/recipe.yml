@@ -27,6 +27,9 @@ modules:
         - kitty
         - gdm
         # - fish prefer installing this from brew
+     exclude:
+        - gnome
+        - alacritty
     remove:
       packages:
         - sway
