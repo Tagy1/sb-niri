@@ -1,4 +1,4 @@
-# Very much not usable yet, I have not tested this at all so far
+# Very much not usable yet, there's no niri configuration, merely just required packages
 
 # sb-niri &nbsp; [![bluebuild build badge](https://github.com/tagy1/sb-niri/actions/workflows/build.yml/badge.svg)](https://github.com/tagy1/sb-niri/actions/workflows/build.yml)
 
