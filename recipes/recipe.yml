@@ -30,6 +30,7 @@ modules:
       exclude:
         - gnome
         - alacritty
+        - waybar
     remove:
       packages:
         - sway
