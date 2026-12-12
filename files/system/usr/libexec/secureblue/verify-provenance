@@ -4,9 +4,6 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-
-# I copied this file from my existing sb installation and changed it to use my repo and branch
-
 set -euo pipefail
 
 PATH=/usr/bin
@@ -25,8 +22,8 @@ if [[ -z "${image_ref}" ]]; then
 fi
 
 case "${image_ref}" in
-ghcr.io/tagy1/sb-niri)
-    expected_source='https://github.com/Tagy1/sb-niri@refs/heads/main'
+ghcr.io/tagy1/*)
+    expected_source='https://github.com/Tagy1/sb-niri'
     ;;
 *)
     printf 'WARNING: Unknown image reference "%s"; unable to check provenance.\n' "${image_ref}"
@@ -43,14 +40,18 @@ printf 'Verifying SLSA v1 Level 3 build provenance for:\n  %s\n' "${image_ref}"
 
 image_tag="${image_ref##*:}"
 case "${image_tag}" in
-latest| latest-uki | uki)
+#latest | latest-uki | uki)
+#    branch='live'
+#    ;;
+#br-*)
+#    branch="${image_tag%-uki}"
+#    branch="${branch#br-}"
+#    branch="${branch%-*}"
+#    ;;
+# Claude's fix
+latest)
     branch='main'
-    ;;
-br-*)
-    branch="${image_tag%-uki}"
-    branch="${branch#br-}"
-    branch="${branch%-*}"
-    ;;
+    ;;    
 *)
     printf 'WARNING: Unknown image tag "%s"; unable to check provenance.\n' "${image_tag}"
     exit 1
@@ -92,4 +93,4 @@ slsa-verifier build "${tempdir}/provenance.intoto.json" \
     --subject "${image_digest}" \
     --param "expected_source:${expected_source}" \
     --param "expected_branch:${branch}" \
-    --param "trusted_builders:[${expected_source}/.github/workflows/build-all.yml@refs/heads/${branch}]"
+    --param "trusted_builders:[${expected_source}/.github/workflows/build.yml@refs/heads/${branch}]"
