@@ -25,8 +25,8 @@ if [[ -z "${image_ref}" ]]; then
 fi
 
 case "${image_ref}" in
-ghcr.io/tagy1/*)
-    expected_source='https://github.com/Tagy1/sb-niri'
+ghcr.io/tagy1/sb-niri)
+    expected_source='https://github.com/Tagy1/sb-niri@refs/heads/main'
     ;;
 *)
     printf 'WARNING: Unknown image reference "%s"; unable to check provenance.\n' "${image_ref}"
@@ -43,8 +43,8 @@ printf 'Verifying SLSA v1 Level 3 build provenance for:\n  %s\n' "${image_ref}"
 
 image_tag="${image_ref##*:}"
 case "${image_tag}" in
-latest | latest-uki | uki)
-    branch='live'
+latest| latest-uki | uki)
+    branch='main'
     ;;
 br-*)
     branch="${image_tag%-uki}"
