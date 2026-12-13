@@ -67,9 +67,9 @@ jobs:
           image_repo="${FULL_IMAGE_REF%:*}"
           provenance_digest=$(
            oras attach --artifact-type 'application/vnd.in-toto.provenance+dsse' \   
-             --format go-template --template '{{.digest}}' \
-             "${image_repo}@${IMAGE_DIGEST}" \
-             'provenance.intoto.json:application/vnd.dsse.envelope.v1+json'
+            --format go-template --template '{{.digest}}' \
+           "${image_repo}@${IMAGE_DIGEST}" \
+           'provenance.intoto.json:application/vnd.dsse.envelope.v1+json'
           )
           oras tag "${image_repo}@${provenance_digest}" "${IMAGE_DIGEST/:/-}-provenance"
 
