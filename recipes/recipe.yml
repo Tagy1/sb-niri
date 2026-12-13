@@ -35,7 +35,6 @@ modules:
     remove:
       packages:
         - sway
-        - sway
         - swaybg
         - sway-config-fedora
         - swayidle
