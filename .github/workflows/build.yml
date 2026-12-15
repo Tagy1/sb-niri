@@ -88,7 +88,7 @@ jobs:
       contents: read
       id-token: write
 
-    uses: slsa-framework/actions/.github/workflows/attest_actions.yml@v0.2.2
+    uses: slsa-framework/actions/.github/workflows/attest_actions.yml@v0.2.3
 
     with:
       build-from-source: false
