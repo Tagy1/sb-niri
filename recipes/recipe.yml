@@ -25,7 +25,7 @@ modules:
         - niri
         - noctalia
         - kitty
-        - gdm
+        #- gdm
         # - fish prefer installing this from brew
       exclude:
         - gnome
