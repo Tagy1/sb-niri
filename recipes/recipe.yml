@@ -26,6 +26,11 @@ modules:
         - noctalia
         - kitty
         - gdm
+
+        # Required portals and such
+        - gnome-keyring # Required for secret portal: https://niri-wm.github.io/niri/Important-Software.html
+        - xdg-desktop-portal-gnome # Screencasting
+        - xdg-desktop-portal-gtk # Fallback portal
         # - fish prefer installing this from brew
       exclude:
         - gnome
@@ -40,7 +45,7 @@ modules:
         - swayidle
         - sway-systemd
         - waybar
-        # - gnome Accidentally added this with gdm but it's usefull for testing right now since for some reason niri wont start directly from tty or gdm but does start if i run it within gnome.
+        - gnome # Accidentally added this with gdm but it's usefull for testing right now since for some reason niri wont start directly from tty or gdm but does start if i run it within gnome.
         - foot # I prefer kitty
         - Alacritty # I prefer kitty
 

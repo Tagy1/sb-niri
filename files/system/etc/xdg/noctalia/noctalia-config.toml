@@ -1,0 +1,40 @@
+[accessibility]
+font_scale = 1.1000000089406967
+
+[bar.default]
+background_opacity = 0.0
+margin_ends = 49
+thickness = 36
+
+[control_center]
+width = 690
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+
+
+
+
+[notification]
+background_opacity = 0.63999998569488525
+
+[osd]
+background_opacity = 0.59999998658895493
+
+[shell]
+polkit_agent = true
+polkit_colorize_icons = true
+
+    [shell.panel]
+    transparency_mode = "glass"
+
+[theme]
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "soft"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "kcolorscheme", "kitty", "niri", "qt" ]
+    community_ids = [ "discord", "heroiclauncher", "fastfetch", "thunar" ]
+
