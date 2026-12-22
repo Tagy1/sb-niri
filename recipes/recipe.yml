@@ -25,12 +25,13 @@ modules:
         - niri
         - noctalia
         - kitty
-        - gdm
+        #- gdm
 
         # Required portals and such
         - gnome-keyring # Required for secret portal: https://niri-wm.github.io/niri/Important-Software.html
         - xdg-desktop-portal-gnome # Screencasting
         - xdg-desktop-portal-gtk # Fallback portal
+        - sddm
         # - fish prefer installing this from brew
       exclude:
         - gnome
