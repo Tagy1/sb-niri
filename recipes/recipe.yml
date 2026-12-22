@@ -27,6 +27,7 @@ modules:
         - kitty
         #- gdm
         # - fish prefer installing this from brew
+        - sddm
       exclude:
         - gnome
         - alacritty
