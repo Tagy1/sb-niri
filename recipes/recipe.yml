@@ -26,8 +26,9 @@ modules:
         - noctalia
         - kitty
         #- gdm
-        # - fish prefer installing this from brew
-        - sddm
+        - gnome-keyring
+        - greetd
+        - tuigreet # It does the job
       exclude:
         - gnome
         - alacritty
