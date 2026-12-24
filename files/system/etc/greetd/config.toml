@@ -4,4 +4,6 @@ vt = 1
 
 [default_session]
 command = "tuigreet --cmd niri-session"
-user = "greeter"
+# Idk if this can be made universal for this blue build image so that you dont need to change this file manually.
+user = "user"
+
