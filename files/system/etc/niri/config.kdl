@@ -44,10 +44,10 @@ input {
     }
 
     mouse {
-        // off
+       //  on
         // natural-scroll
-        // accel-speed 0.2
-        // accel-profile "flat"
+        accel-speed 0.1
+ 	accel-profile "flat"
         // scroll-method "no-scroll"
     }
 
@@ -60,7 +60,7 @@ input {
         // scroll-button 273
         // scroll-button-lock
         // middle-emulation
-    }
+	}
 
     // Uncomment this to make the mouse warp to the center of newly focused windows.
     // warp-mouse-to-focus
@@ -105,6 +105,20 @@ input {
     // If the position is unset or results in an overlap, the output is instead placed
     // automatically.
     position x=1280 y=0
+}
+output "DP-2" {
+    mode "3440x1440@144"
+    scale 1.0
+    //transform "90"
+    position x=0 y=0
+    variable-refresh-rate
+}
+output "DP-1" {
+    mode "3840x2160@59.997"
+    scale 1.5
+    //transform "90"
+    position x=0 y=0
+    variable-refresh-rate
 }
 
 // Settings that influence how windows are positioned and sized.
@@ -310,10 +324,26 @@ animations {
 // Open the Trivalent picture-in-picture player as floating by default.
 window-rule {
 
-    match app-id=r#""# title="^Picture in picture$"
+    match app-id=r#""# title="^Picture-in-picture$"
     open-floating true
 }
+window-rule {
+    match app-id="dev.noctalia.Noctalia"
+    background-effect {
+        blur true
+        xray false
+    }
+}
 
+// Global Window rules to make transparent windows nicer to look at
+window-rule {
+    match app-id="^*"
+
+    background-effect {
+        blur true
+	xray false
+    }
+}
 // Example: block out two password managers from screen capture.
 // (This example rule is commented out with a "/-" in front.)
 /-window-rule {
@@ -329,19 +359,13 @@ window-rule {
 // Rounded corners for all windows
 
 window-rule {
-    geometry-corner-radius 20
+    geometry-corner-radius 15
     clip-to-geometry true
 }
 
 // blur behind all windows. Idk if this is the right way of doing it but it works
 
-window-rule {
-    match app-id="^*"
 
-    background-effect {
-        blur true
-    }
-}
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
     // in the end. To find an XKB name for a particular key, you may use a program
