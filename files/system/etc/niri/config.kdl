@@ -106,20 +106,7 @@ input {
     // automatically.
     position x=1280 y=0
 }
-output "DP-2" {
-    mode "3440x1440@144"
-    scale 1.0
-    //transform "90"
-    position x=0 y=0
-    variable-refresh-rate
-}
-output "DP-1" {
-    mode "3840x2160@59.997"
-    scale 1.5
-    //transform "90"
-    position x=0 y=0
-    variable-refresh-rate
-}
+
 
 // Settings that influence how windows are positioned and sized.
 // Find more information on the wiki:
