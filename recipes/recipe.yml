@@ -30,6 +30,7 @@ modules:
         - greetd
         - tuigreet # It does the job
         - nautilus
+        - gnome-disk-utility
       exclude:
         - gnome
         - alacritty
